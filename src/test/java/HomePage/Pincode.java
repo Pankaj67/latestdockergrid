@@ -26,13 +26,13 @@ public class Pincode extends BaseClass {
 	@Test
 	public void logintest() throws Exception, EncryptedDocumentException, IOException {
 
-		hp = new HomePage(driver);
-		hp.getloginClick().click();
-		lp = new LoginPage(driver);
-
-		lp.getEmailText().sendKeys("mn093@gmail.com");
-		lp.getPassword().sendKeys("pankaj@123P");
-		lp.getLoginButton().click();
+//		hp = new HomePage(driver);
+//		hp.getloginClick().click();
+//		lp = new LoginPage(driver);
+//
+//		lp.getEmailText().sendKeys("mn093@gmail.com");
+//		lp.getPassword().sendKeys("pankaj@123P");
+//		lp.getLoginButton().click();
 		hp.getShoppingCart().click();
 		cp = new CartPage(driver);
 		cp.getTermClick().click();

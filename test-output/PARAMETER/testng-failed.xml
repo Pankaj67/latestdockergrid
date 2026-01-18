@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [PARAMETER]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" name="Test(failed)">
+    <parameter name="password" value="pankaj@123P"/>
+    <parameter name="email" value="mn093@gmail.com"/>
+    <classes>
+      <class name="LoginPage.looginPage">
+        <methods>
+          <include name="loginBeforeClass"/>
+          <include name="openBrowser"/>
+          <include name="flushReport"/>
+          <include name="setupReport"/>
+          <include name="verifyHomeIcon"/>
+          <include name="closeBrowser"/>
+          <include name="verifyLogoutVisible"/>
+        </methods>
+      </class> <!-- LoginPage.looginPage -->
+    </classes>
+  </test> <!-- Test(failed) -->
+</suite> <!-- Failed suite [PARAMETER] -->

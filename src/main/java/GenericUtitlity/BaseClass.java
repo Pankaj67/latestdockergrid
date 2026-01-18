@@ -1,73 +1,186 @@
 package GenericUtitlity;
 
+
+
 import java.io.IOException;
+import java.net.URL;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
-import org.apache.logging.log4j.core.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.edge.EdgeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
-import org.testng.ITestResult;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.MutableCapabilities;
+import org.openqa.selenium.remote.RemoteWebDriver;
+
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.Parameters;
+import org.testng.annotations.Optional;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 
-import ObjectRepository.Accessoriespage;
-import ObjectRepository.CartPage;
-import ObjectRepository.CheckOutPage;
 import ObjectRepository.HomePage;
 import ObjectRepository.LoginPage;
-import ObjectRepository.RegisterPage;
 
 public class BaseClass {
-	public static ExtentSparkReporter sparkReporter; // ui of the report
-	public static ExtentReports extReport; // populaye common info of the report
-	public static ExtentTest test; // creating test entry in thr report and upload status of test method
-	public static WebDriver driver;
 
-	public Excel_Utility eeutil = new Excel_Utility();
-	public JavaUtility jutil = new JavaUtility();
-	public FileUtility futil = new FileUtility();
-	public WebDriverUtility wutil = new WebDriverUtility();
-	public ExcelUtility eutil = new ExcelUtility();
+    // ---------- REPORT ----------
+    public static ExtentSparkReporter sparkReporter;
+    public static ExtentReports extReport;
+    public static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
 
-	public Logger logger;
+    // ---------- DRIVER ----------
+    public static ThreadLocal<WebDriver> tlDriver = new ThreadLocal<>();
 
-	public HomePage hp;
-	public LoginPage lp;
-	public Accessoriespage ap;
-	public CartPage cp;
-	public CheckOutPage cop;
-	public RegisterPage rp;
+    public FileUtility futil = new FileUtility();
+    public WebDriverUtility wutil = new WebDriverUtility();
 
-	@BeforeSuite
-	public void extentReport() {
-		String time = LocalDateTime.now().toString().replace(":", "-");
-		sparkReporter = new ExtentSparkReporter("./HTML_Report/" + time + ".html");
+    public Logger logger = LogManager.getLogger(BaseClass.class);
 
-		extReport = new ExtentReports();
-		extReport.attachReporter(sparkReporter);
-	}
+    // ---------- EXTENT REPORT SETUP ----------
+    @BeforeSuite
+    public void setupReport() {
+        String time = LocalDateTime.now().toString().replace(":", "-");
+        sparkReporter = new ExtentSparkReporter("./HTML_Report/" + time + ".html");
+        extReport = new ExtentReports();
+        extReport.attachReporter(sparkReporter);
+    }
 
-//	@BeforeClass
-//	public void openBrowser() throws IOException {
-//		driver = new ChromeDriver();
-//		driver.manage().window().maximize();
-//		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
-//		driver.get(futil.getReadDatafromProperty("url"));
-//	}
-//	
-	
-	@BeforeClass
-    public void openBrowser() throws IOException {
-        String browser = futil.getReadDatafromProperty("browser");
+    // ---------- SELENIUM GRID BROWSER SETUP ----------
+    @Parameters({"browser"})
+    @BeforeClass
+    public void openBrowser(@Optional("chrome") String browser) throws IOException {
+
         String url = futil.getReadDatafromProperty("url");
+
+        // Selenium Grid Hub URL
+        String gridUrl = "http://localhost:4444/wd/hub";
+
+        MutableCapabilities capabilities = new MutableCapabilities();
+        capabilities.setCapability("browserName", browser.toLowerCase());
+
+        WebDriver driver = new RemoteWebDriver(
+                new URL(gridUrl),
+                capabilities
+        );
+
+        tlDriver.set(driver);
+
+        extReport.setSystemInfo("Browser", browser);
+        extReport.setSystemInfo("Execution", "Selenium Grid");
+
+        getDriver().manage().window().maximize();
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        getDriver().get(url);
+    }
+
+    // ---------- THREAD-SAFE DRIVER ----------
+    public static WebDriver getDriver() {
+        return tlDriver.get();
+    }
+
+    // ---------- LOGIN ----------
+    public void performLogin(String email, String password) {
+
+        HomePage hp = new HomePage(getDriver());
+        wutil.waitForElementToBeClickable(getDriver(), hp.getloginClick(), 20).click();
+
+        LoginPage lp = new LoginPage(getDriver());
+        wutil.waitForElementToBeVisible(getDriver(), lp.getEmailText(), 20).sendKeys(email);
+        lp.getPassword().sendKeys(password);
+        lp.getLoginButton().click();
+
+        WebElement logout =
+                wutil.waitForElementToBeVisible(getDriver(), lp.getLogout(), 20);
+
+        if (logout == null) {
+            throw new RuntimeException("Login failed: Logout button not visible");
+        }
+    }
+
+    // ---------- CLOSE BROWSER ----------
+    @AfterClass
+    public void closeBrowser() {
+        if (getDriver() != null) {
+            getDriver().quit();
+            tlDriver.remove();
+        }
+    }
+
+    // ---------- FLUSH REPORT ----------
+    @AfterSuite
+    public void flushReport() {
+        extReport.flush();
+    }
+}
+
+
+
+
+/*
+import java.io.IOException;
+import java.time.Duration;
+import java.time.LocalDateTime;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.Parameters;
+import org.testng.annotations.Optional;
+
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
+
+import ObjectRepository.HomePage;
+import ObjectRepository.LoginPage;
+
+public class BaseClass {
+
+    // ---------- REPORT ----------
+    public static ExtentSparkReporter sparkReporter;
+    public static ExtentReports extReport;
+    public static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
+
+    // ---------- DRIVER ----------
+    public static ThreadLocal<WebDriver> tlDriver = new ThreadLocal<>();
+
+    public FileUtility futil = new FileUtility();
+    public WebDriverUtility wutil = new WebDriverUtility();
+
+    public Logger logger = LogManager.getLogger(BaseClass.class);
+
+    // ---------- EXTENT REPORT SETUP ----------
+    @BeforeSuite
+    public void setupReport() {
+        String time = LocalDateTime.now().toString().replace(":", "-");
+        sparkReporter = new ExtentSparkReporter("./HTML_Report/" + time + ".html");
+        extReport = new ExtentReports();
+        extReport.attachReporter(sparkReporter);
+    }
+
+    // ---------- BROWSER SETUP ----------
+    @Parameters("browser")
+    @BeforeClass
+    public void openBrowser(@Optional("chrome") String browser) throws IOException {
+
+        String url = futil.getReadDatafromProperty("url");
+        WebDriver driver;
 
         switch (browser.toLowerCase()) {
             case "chrome":
@@ -86,36 +199,52 @@ public class BaseClass {
                 throw new IllegalArgumentException("Browser not supported: " + browser);
         }
 
-        driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
-        driver.get(url);
+        tlDriver.set(driver);
+
+        extReport.setSystemInfo("Browser", browser);
+
+        getDriver().manage().window().maximize();
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        getDriver().get(url);
     }
 
+    // ---------- THREAD-SAFE DRIVER ----------
+    public static WebDriver getDriver() {
+        return tlDriver.get();
+    }
 
-	public void onTestFailure(ITestResult result) throws IOException {
-		// TODO Auto-generated method stub
+    // ---------- LOGIN ----------
+    public void performLogin(String email, String password) {
 
-	}
+        HomePage hp = new HomePage(getDriver());
+        wutil.waitForElementToBeClickable(getDriver(), hp.getloginClick(), 20).click();
 
-	public void onTestSuccess(ITestResult result) {
-		// TODO Auto-generated method stub
+        LoginPage lp = new LoginPage(getDriver());
+        wutil.waitForElementToBeVisible(getDriver(), lp.getEmailText(), 20).sendKeys(email);
+        lp.getPassword().sendKeys(password);
+        lp.getLoginButton().click();
 
-	}
+        WebElement logout =
+                wutil.waitForElementToBeVisible(getDriver(), lp.getLogout(), 20);
 
-	public void onTestSkipped(ITestResult result) {
-		// TODO Auto-generated method stub
+        if (logout == null) {
+            throw new RuntimeException("Login failed: Logout button not visible");
+        }
+    }
 
-	}
+    // ---------- CLOSE BROWSER ----------
+    @AfterClass
+    public void closeBrowser() {
+        if (getDriver() != null) {
+            getDriver().quit();
+            tlDriver.remove();
+        }
+    }
 
-//	@AfterClass
-//	public void closeBroswer()
-//	{
-//		driver.quit();
-//	}
-
-	@AfterSuite
-	public void reportBackup() {
-		extReport.flush();
-	}
-
+    // ---------- FLUSH REPORT ----------
+    @AfterSuite
+    public void flushReport() {
+        extReport.flush();
+    }
 }
+*/

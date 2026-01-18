@@ -22,11 +22,19 @@ public class LoginPage {
 	private WebElement validationMessage;
 	
 
+	@FindBy(xpath="//a[text()='Log out']")
+	private WebElement logout;
+	
+
 
 	public LoginPage(WebDriver driver) {
 		PageFactory.initElements(driver, this);
 	}
   
+	public WebElement getLogout() {
+		return logout;
+	}
+
 	public WebElement getLoginButton() {
 		return loginButton;
 	}

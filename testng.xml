@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="PARAMETER">
+  <test  name="Test">
+
+        <parameter name="email" value="mn093@gmail.com"/>
+        <parameter name="password" value="pankaj@123P"/>
+
+    <classes>
+      <class name="LoginPage.looginPage"/>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- PARAMETER -->

@@ -3,14 +3,17 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="HomePage.TC001">
+      <class name="LoginPage.looginPage">
         <methods>
-          <include name="extentReport"/>
-          <include name="clickonRegister"/>
+          <include name="loginBeforeClass"/>
           <include name="openBrowser"/>
-          <include name="reportBackup"/>
+          <include name="flushReport"/>
+          <include name="setupReport"/>
+          <include name="verifyHomeIcon"/>
+          <include name="closeBrowser"/>
+          <include name="verifyLogoutVisible"/>
         </methods>
-      </class> <!-- HomePage.TC001 -->
+      </class> <!-- LoginPage.looginPage -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

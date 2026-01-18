@@ -32,11 +32,14 @@ public class TC001 extends BaseClass {
 		Assert.assertEquals(driver.getCurrentUrl(),"https://demowebshop.tricentis.com/login");
 	
 		driver.navigate().back();
-		Assert.assertEquals("Demo Web Shp",driver.getTitle(), "title match");
+		Assert.assertEquals("Demo Web Shop",driver.getTitle(), "title match");
    driver.navigate().forward();
+   System.out.println("pankaj");
+   
   
 		
-
+   
+	
 	}
 	
 	

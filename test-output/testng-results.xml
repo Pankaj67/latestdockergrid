@@ -1,184 +1,133 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results retried="2" ignored="0" total="3" passed="0" failed="1" skipped="0">
+<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
   <reporter-output>
     <line>
-      <![CDATA[Test case SKIPPED: clickonRegister]]>
+      <![CDATA[===== Test Suite Started: ChromeTest =====]]>
     </line>
     <line>
-      <![CDATA[Test case SKIPPED: clickonRegister]]>
+      <![CDATA[Test Started: verifyLogoutVisible]]>
     </line>
     <line>
-      <![CDATA[Test case FAILED: clickonRegister]]>
+      <![CDATA[Test PASSED: verifyLogoutVisible]]>
+    </line>
+    <line>
+      <![CDATA[Test Started: verifyHomeIcon]]>
+    </line>
+    <line>
+      <![CDATA[Test PASSED: verifyHomeIcon]]>
+    </line>
+    <line>
+      <![CDATA[===== Test Suite Started: FirefoxTest =====]]>
+    </line>
+    <line>
+      <![CDATA[Test Started: verifyLogoutVisible]]>
+    </line>
+    <line>
+      <![CDATA[Test PASSED: verifyLogoutVisible]]>
+    </line>
+    <line>
+      <![CDATA[Test Started: verifyHomeIcon]]>
+    </line>
+    <line>
+      <![CDATA[Test PASSED: verifyHomeIcon]]>
     </line>
   </reporter-output>
-  <suite started-at="2025-05-11T17:06:42 IST" name="Default suite" finished-at="2025-05-11T17:06:53 IST" duration-ms="10233">
+  <suite started-at="2026-01-18T19:41:19 IST" name="Docker Selenium Grid" finished-at="2026-01-18T19:41:46 IST" duration-ms="27332">
     <groups>
     </groups>
-    <test started-at="2025-05-11T17:06:42 IST" name="Default test" finished-at="2025-05-11T17:06:53 IST" duration-ms="10233">
-      <class name="HomePage.TC001">
-        <test-method is-config="true" signature="extentReport()[pri:0, instance:HomePage.TC001@65fb9ffc]" started-at="2025-05-11T17:06:42 IST" name="extentReport" finished-at="2025-05-11T17:06:42 IST" duration-ms="445" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- extentReport -->
-        <test-method is-config="true" signature="openBrowser()[pri:0, instance:HomePage.TC001@65fb9ffc]" started-at="2025-05-11T17:06:42 IST" name="openBrowser" finished-at="2025-05-11T17:06:49 IST" duration-ms="6829" status="PASS">
+    <test started-at="2026-01-18T19:41:19 IST" name="ChromeTest" finished-at="2026-01-18T19:41:37 IST" duration-ms="17882">
+      <class name="LoginPage.looginPage">
+        <test-method is-config="true" signature="openBrowser(java.lang.String)[pri:0, instance:LoginPage.looginPage@753432a2]" started-at="2026-01-18T19:41:19 IST" name="openBrowser" finished-at="2026-01-18T19:41:29 IST" duration-ms="10370" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[chrome]]>
+              </value>
+            </param>
+          </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- openBrowser -->
-        <test-method retried="true" signature="clickonRegister()[pri:0, instance:HomePage.TC001@65fb9ffc]" started-at="2025-05-11T17:06:49 IST" name="clickonRegister" finished-at="2025-05-11T17:06:50 IST" duration-ms="1075" status="SKIP">
-          <exception class="java.lang.AssertionError">
-            <message>
-              <![CDATA[title match expected [Demo Web Shop] but found [Demo Web Shp]]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.AssertionError: title match expected [Demo Web Shop] but found [Demo Web Shp]
-at org.testng.Assert.fail(Assert.java:110)
-at org.testng.Assert.failNotEquals(Assert.java:1577)
-at org.testng.Assert.assertEqualsImpl(Assert.java:149)
-at org.testng.Assert.assertEquals(Assert.java:131)
-at org.testng.Assert.assertEquals(Assert.java:655)
-at HomePage.TC001.clickonRegister(TC001.java:35)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-at java.base/java.lang.reflect.Method.invoke(Method.java:568)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:677)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:221)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:50)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:969)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:194)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-at org.testng.TestRunner.privateRun(TestRunner.java:829)
-at org.testng.TestRunner.run(TestRunner.java:602)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:437)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:431)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:391)
-at org.testng.SuiteRunner.run(SuiteRunner.java:330)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1256)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1176)
-at org.testng.TestNG.runSuites(TestNG.java:1099)
-at org.testng.TestNG.run(TestNG.java:1067)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.AssertionError -->
+        <test-method is-config="true" signature="loginBeforeClass()[pri:0, instance:LoginPage.looginPage@753432a2]" started-at="2026-01-18T19:41:29 IST" name="loginBeforeClass" finished-at="2026-01-18T19:41:34 IST" duration-ms="5222" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginBeforeClass -->
+        <test-method signature="verifyLogoutVisible()[pri:1, instance:LoginPage.looginPage@753432a2]" started-at="2026-01-18T19:41:34 IST" name="verifyLogoutVisible" finished-at="2026-01-18T19:41:35 IST" duration-ms="326" status="PASS">
           <reporter-output>
             <line>
-              <![CDATA[Test case SKIPPED: clickonRegister]]>
+              <![CDATA[Test Started: verifyLogoutVisible]]>
+            </line>
+            <line>
+              <![CDATA[Test PASSED: verifyLogoutVisible]]>
             </line>
           </reporter-output>
-        </test-method> <!-- clickonRegister -->
-        <test-method retried="true" signature="clickonRegister()[pri:0, instance:HomePage.TC001@65fb9ffc]" started-at="2025-05-11T17:06:50 IST" name="clickonRegister" finished-at="2025-05-11T17:06:51 IST" duration-ms="866" status="SKIP">
-          <exception class="java.lang.AssertionError">
-            <message>
-              <![CDATA[title match expected [Demo Web Shop] but found [Demo Web Shp]]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.AssertionError: title match expected [Demo Web Shop] but found [Demo Web Shp]
-at org.testng.Assert.fail(Assert.java:110)
-at org.testng.Assert.failNotEquals(Assert.java:1577)
-at org.testng.Assert.assertEqualsImpl(Assert.java:149)
-at org.testng.Assert.assertEquals(Assert.java:131)
-at org.testng.Assert.assertEquals(Assert.java:655)
-at HomePage.TC001.clickonRegister(TC001.java:35)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-at java.base/java.lang.reflect.Method.invoke(Method.java:568)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:677)
-at org.testng.internal.invokers.TestInvoker.retryFailed(TestInvoker.java:263)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:62)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:969)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:194)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-at org.testng.TestRunner.privateRun(TestRunner.java:829)
-at org.testng.TestRunner.run(TestRunner.java:602)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:437)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:431)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:391)
-at org.testng.SuiteRunner.run(SuiteRunner.java:330)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1256)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1176)
-at org.testng.TestNG.runSuites(TestNG.java:1099)
-at org.testng.TestNG.run(TestNG.java:1067)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.AssertionError -->
+        </test-method> <!-- verifyLogoutVisible -->
+        <test-method signature="verifyHomeIcon()[pri:2, instance:LoginPage.looginPage@753432a2]" started-at="2026-01-18T19:41:35 IST" name="verifyHomeIcon" finished-at="2026-01-18T19:41:36 IST" duration-ms="1216" status="PASS">
           <reporter-output>
             <line>
-              <![CDATA[Test case SKIPPED: clickonRegister]]>
+              <![CDATA[Test Started: verifyHomeIcon]]>
+            </line>
+            <line>
+              <![CDATA[Test PASSED: verifyHomeIcon]]>
             </line>
           </reporter-output>
-        </test-method> <!-- clickonRegister -->
-        <test-method signature="clickonRegister()[pri:0, instance:HomePage.TC001@65fb9ffc]" started-at="2025-05-11T17:06:51 IST" name="clickonRegister" finished-at="2025-05-11T17:06:52 IST" duration-ms="833" status="FAIL">
-          <exception class="java.lang.AssertionError">
-            <message>
-              <![CDATA[title match expected [Demo Web Shop] but found [Demo Web Shp]]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.AssertionError: title match expected [Demo Web Shop] but found [Demo Web Shp]
-at org.testng.Assert.fail(Assert.java:110)
-at org.testng.Assert.failNotEquals(Assert.java:1577)
-at org.testng.Assert.assertEqualsImpl(Assert.java:149)
-at org.testng.Assert.assertEquals(Assert.java:131)
-at org.testng.Assert.assertEquals(Assert.java:655)
-at HomePage.TC001.clickonRegister(TC001.java:35)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-at java.base/java.lang.reflect.Method.invoke(Method.java:568)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:677)
-at org.testng.internal.invokers.TestInvoker.retryFailed(TestInvoker.java:263)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:62)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:969)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:194)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-at org.testng.TestRunner.privateRun(TestRunner.java:829)
-at org.testng.TestRunner.run(TestRunner.java:602)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:437)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:431)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:391)
-at org.testng.SuiteRunner.run(SuiteRunner.java:330)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1256)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1176)
-at org.testng.TestNG.runSuites(TestNG.java:1099)
-at org.testng.TestNG.run(TestNG.java:1067)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.AssertionError -->
+        </test-method> <!-- verifyHomeIcon -->
+        <test-method is-config="true" signature="closeBrowser()[pri:0, instance:LoginPage.looginPage@753432a2]" started-at="2026-01-18T19:41:36 IST" name="closeBrowser" finished-at="2026-01-18T19:41:37 IST" duration-ms="617" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeBrowser -->
+      </class> <!-- LoginPage.looginPage -->
+    </test> <!-- ChromeTest -->
+    <test started-at="2026-01-18T19:41:19 IST" name="FirefoxTest" finished-at="2026-01-18T19:41:46 IST" duration-ms="27331">
+      <class name="LoginPage.looginPage">
+        <test-method is-config="true" signature="setupReport()[pri:0, instance:LoginPage.looginPage@ccb4b1b]" started-at="2026-01-18T19:41:18 IST" name="setupReport" finished-at="2026-01-18T19:41:19 IST" duration-ms="491" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupReport -->
+        <test-method is-config="true" signature="openBrowser(java.lang.String)[pri:0, instance:LoginPage.looginPage@ccb4b1b]" started-at="2026-01-18T19:41:19 IST" name="openBrowser" finished-at="2026-01-18T19:41:38 IST" duration-ms="19462" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[firefox]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openBrowser -->
+        <test-method is-config="true" signature="loginBeforeClass()[pri:0, instance:LoginPage.looginPage@ccb4b1b]" started-at="2026-01-18T19:41:38 IST" name="loginBeforeClass" finished-at="2026-01-18T19:41:43 IST" duration-ms="4793" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginBeforeClass -->
+        <test-method signature="verifyLogoutVisible()[pri:1, instance:LoginPage.looginPage@ccb4b1b]" started-at="2026-01-18T19:41:43 IST" name="verifyLogoutVisible" finished-at="2026-01-18T19:41:43 IST" duration-ms="309" status="PASS">
           <reporter-output>
             <line>
-              <![CDATA[Test case FAILED: clickonRegister]]>
+              <![CDATA[Test Started: verifyLogoutVisible]]>
+            </line>
+            <line>
+              <![CDATA[Test PASSED: verifyLogoutVisible]]>
             </line>
           </reporter-output>
-        </test-method> <!-- clickonRegister -->
-        <test-method is-config="true" signature="reportBackup()[pri:0, instance:HomePage.TC001@65fb9ffc]" started-at="2025-05-11T17:06:53 IST" name="reportBackup" finished-at="2025-05-11T17:06:53 IST" duration-ms="649" status="PASS">
+        </test-method> <!-- verifyLogoutVisible -->
+        <test-method signature="verifyHomeIcon()[pri:2, instance:LoginPage.looginPage@ccb4b1b]" started-at="2026-01-18T19:41:43 IST" name="verifyHomeIcon" finished-at="2026-01-18T19:41:44 IST" duration-ms="494" status="PASS">
+          <reporter-output>
+            <line>
+              <![CDATA[Test Started: verifyHomeIcon]]>
+            </line>
+            <line>
+              <![CDATA[Test PASSED: verifyHomeIcon]]>
+            </line>
+          </reporter-output>
+        </test-method> <!-- verifyHomeIcon -->
+        <test-method is-config="true" signature="closeBrowser()[pri:0, instance:LoginPage.looginPage@ccb4b1b]" started-at="2026-01-18T19:41:44 IST" name="closeBrowser" finished-at="2026-01-18T19:41:46 IST" duration-ms="2216" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- reportBackup -->
-      </class> <!-- HomePage.TC001 -->
-    </test> <!-- Default test -->
-  </suite> <!-- Default suite -->
+        </test-method> <!-- closeBrowser -->
+        <test-method is-config="true" signature="flushReport()[pri:0, instance:LoginPage.looginPage@ccb4b1b]" started-at="2026-01-18T19:41:46 IST" name="flushReport" finished-at="2026-01-18T19:41:46 IST" duration-ms="26" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- flushReport -->
+      </class> <!-- LoginPage.looginPage -->
+    </test> <!-- FirefoxTest -->
+  </suite> <!-- Docker Selenium Grid -->
 </testng-results>
